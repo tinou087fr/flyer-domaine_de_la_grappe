@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<title>La Percée Privée — Domaine de la Grappe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════════════
+   DESIGN TOKENS
+   ════════════════════════════════════════════════ */
+:root {
+  --c-parch:   #f7f3ec;   /* fond parchemin */
+  --c-white:   #fdfaf5;   /* blanc chaud */
+  --c-ink:     #1c1410;   /* encre sombre */
+  --c-ink-2:   #3a302a;   /* encre médium */
+  --c-ink-3:   #7a6e65;   /* encre légère */
+  --c-gold:    #a8812a;   /* or mat */
+  --c-gold-lt: #c9a84c;   /* or clair */
+  --c-rule:    #d8d0c4;   /* séparateur */
+  --c-tint:    #f0ebe1;   /* fond section alternée */
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'EB Garamond', Georgia, serif;
+  --ff-label:   'Jost', system-ui, sans-serif;
+
+  --sp-xs: 0.5rem;
+  --sp-sm: 1rem;
+  --sp-md: 1.75rem;
+  --sp-lg: 3rem;
+  --sp-xl: 5rem;
+
+  --max-w: 480px;
+  --radius: 2px;
+}
+
+/* ════════════════════════════════════════════════
+   RESET & BASE
+   ════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--c-parch);
+  color: var(--c-ink);
+  font-family: var(--ff-body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+/* ════════════════════════════════════════════════
+   UTILITY
+   ════════════════════════════════════════════════ */
+.label {
+  font-family: var(--ff-label);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.rule {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--c-gold);
+  margin: var(--sp-md) 0;
+}
+
+.rule--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rule--full {
+  width: 100%;
+  background: var(--c-rule);
+}
+
+/* ════════════════════════════════════════════════
+   LAYOUT WRAPPER
+   ════════════════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--sp-md);
+}
+
+.section {
+  padding: var(--sp-xl) 0;
+}
+
+.section--alt {
+  background: var(--c-tint);
+}
+
+.section--dark {
+  background: var(--c-ink);
+}
+
+/* ════════════════════════════════════════════════
+   PROGRESS INDICATOR (scroll dots)
+   ════════════════════════════════════════════════ */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-lt));
+  z-index: 999;
+  transition: width 0.1s linear;
+}
+
+/* ════════════════════════════════════════════════
+   TOP BAR
+   ════════════════════════════════════════════════ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,243,236,0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--c-rule);
+  padding: 0.85rem var(--sp-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+}
+
+.topbar__logo {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--c-ink);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.topbar__logo em {
+  font-style: italic;
+  color: var(--c-gold);
+}
+
+.topbar__anchor {
+  font-family: var(--ff-label);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  text-decoration: none;
+  border: 1px solid var(--c-gold);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius);
+  transition: background 0.2s, color 0.2s;
+}
+
+.topbar__anchor:active {
+  background: var(--c-gold);
+  color: var(--c-white);
+}
+
+/* ════════════════════════════════════════════════
+   HERO
+   ════════════════════════════════════════════════ */
+#hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle corner ornament */
+#hero::before,
+#hero::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-color: var(--c-gold);
+  border-style: solid;
+  opacity: 0.25;
+}
+#hero::before {
+  top: 2rem;
+  left: 1.5rem;
+  border-width: 1px 0 0 1px;
+}
+#hero::after {
+  bottom: 2rem;
+  right: 1.5rem;
+  border-width: 0 1px 1px 0;
+}
+
+.hero__domaine {
+  font-family: var(--ff-label);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+  margin-bottom: var(--sp-md);
+}
+
+.hero__kicker {
+  font-family: var(--ff-label);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 1.2rem;
+}
+
+.hero__title {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 14vw, 4.8rem);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+  margin-bottom: 0.15em;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--c-gold);
+  display: block;
+}
+
+.hero__subtitle {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--c-ink-3);
+  line-height: 1.65;
+  margin: var(--sp-md) auto 0;
+  max-width: 30ch;
+}
+
+/* ── HERO STATS STRIP ── */
+.hero__stats {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: var(--sp-lg);
+  border-top: 1px solid var(--c-rule);
+  border-bottom: 1px solid var(--c-rule);
+  padding: var(--sp-md) 0;
+}
+
+.hstat {
+  flex: 1;
+  text-align: center;
+  padding: 0 var(--sp-sm);
+  border-right: 1px solid var(--c-rule);
+}
+.hstat:last-child { border-right: none; }
+
+.hstat__val {
+  font-family: var(--ff-display);
+  font-size: 1.9rem;
+  font-weight: 300;
+  color: var(--c-ink);
+  display: block;
+  line-height: 1.1;
+}
+
+.hstat__lbl {
+  font-family: var(--ff-label);
+  font-size: 0.52rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+  margin-top: 0.25rem;
+}
+
+/* ════════════════════════════════════════════════
+   SECTION HEADER (shared)
+   ════════════════════════════════════════════════ */
+.sh {
+  margin-bottom: var(--sp-md);
+}
+.sh__num {
+  font-family: var(--ff-label);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--c-ink-3);
+  margin-bottom: 0.4rem;
+  opacity: 0.7;
+}
+.sh__title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--c-ink);
+}
+.sh__title em {
+  font-style: italic;
+  color: var(--c-gold);
+}
+.sh__intro {
+  margin-top: var(--sp-sm);
+  font-family: var(--ff-body);
+  font-size: 0.97rem;
+  color: var(--c-ink-2);
+  line-height: 1.8;
+}
+
+/* ════════════════════════════════════════════════
+   CONCEPT
+   ════════════════════════════════════════════════ */
+.concept__body {
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--c-ink-2);
+}
+
+.concept__list {
+  list-style: none;
+  margin-top: var(--sp-md);
+  border-top: 1px solid var(--c-rule);
+}
+
+.concept__list li {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--c-rule);
+  font-family: var(--ff-body);
+  font-size: 0.97rem;
+  color: var(--c-ink-2);
+  line-height: 1.65;
+}
+
+.concept__list li::before {
+  content: '—';
+  color: var(--c-gold);
+  flex-shrink: 0;
+  font-family: var(--ff-label);
+  line-height: 1.65;
+}
+
+.concept__list strong {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════
+   SESSIONS
+   ════════════════════════════════════════════════ */
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--c-rule);
+  border: 1px solid var(--c-rule);
+}
+
+.session-card {
+  background: var(--c-white);
+  padding: var(--sp-md);
+  position: relative;
+}
+
+.session-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--c-gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.session-card.is-active::before,
+.session-card:focus-within::before {
+  opacity: 1;
+}
+
+.session__time {
+  font-family: var(--ff-display);
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: var(--c-ink);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.session__time sup {
+  font-size: 1rem;
+  font-weight: 300;
+  vertical-align: super;
+  color: var(--c-ink-3);
+  letter-spacing: 0;
+}
+
+.session__tag {
+  font-family: var(--ff-label);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-top: 0.3rem;
+  margin-bottom: var(--sp-sm);
+}
+
+.session__name {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-ink);
+  margin-bottom: var(--sp-sm);
+}
+
+.session__list {
+  list-style: none;
+  border-top: 1px solid var(--c-rule);
+}
+
+.session__list li {
+  font-family: var(--ff-body);
+  font-size: 0.93rem;
+  color: var(--c-ink-2);
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--c-rule);
+  padding-left: 1rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.session__list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--c-gold);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.session__cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: var(--sp-sm);
+  font-family: var(--ff-label);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+  border: 1px solid var(--c-rule);
+  padding: 0.35rem 0.7rem;
+}
+
+/* ════════════════════════════════════════════════
+   OFFRES
+   ════════════════════════════════════════════════ */
+.offre-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.offre {
+  background: var(--c-white);
+  border: 1px solid var(--c-rule);
+  padding: var(--sp-md);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+
+.offre--featured {
+  border-color: var(--c-gold);
+  border-width: 1.5px;
+}
+
+.offre__badge {
+  font-family: var(--ff-label);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 0.5rem;
+}
+
+.offre__name {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--c-ink);
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+}
+
+.offre__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.offre__price {
+  font-family: var(--ff-display);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--c-ink);
+  line-height: 1;
+}
+
+.offre__price-old {
+  font-family: var(--ff-label);
+  font-size: 0.75rem;
+  color: var(--c-ink-3);
+  text-decoration: line-through;
+}
+
+.offre__price-unit {
+  font-family: var(--ff-label);
+  font-size: 0.7rem;
+  color: var(--c-ink-3);
+  letter-spacing: 0.06em;
+}
+
+.offre__desc {
+  font-family: var(--ff-body);
+  font-size: 0.93rem;
+  color: var(--c-ink-2);
+  line-height: 1.7;
+}
+
+.offre__desc strong {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════
+   INVITATIONS
+   ════════════════════════════════════════════════ */
+.inv-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--c-rule);
+  border: 1px solid var(--c-rule);
+  margin-top: var(--sp-md);
+}
+
+.inv-tier {
+  background: var(--c-white);
+  display: flex;
+  gap: var(--sp-md);
+  padding: var(--sp-md);
+  align-items: flex-start;
+}
+
+.inv-tier__level {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  min-width: 7rem;
+  padding-right: var(--sp-sm);
+  border-right: 1px solid var(--c-rule);
+  flex-shrink: 0;
+}
+
+.inv-tier--vip .inv-tier__level {
+  color: var(--c-gold);
+}
+.inv-tier--priv .inv-tier__level { color: var(--c-ink); }
+.inv-tier--dec .inv-tier__level  { color: var(--c-ink-3); }
+
+.inv-tier__body {}
+
+.inv-tier__count {
+  font-family: var(--ff-label);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+  margin-bottom: 0.4rem;
+}
+
+.inv-tier__desc {
+  font-family: var(--ff-body);
+  font-size: 0.9rem;
+  color: var(--c-ink-2);
+  line-height: 1.65;
+}
+
+.inv-tier__desc strong {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════
+   TIMELINE COMMUNICATION
+   ════════════════════════════════════════════════ */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--c-gold), var(--c-rule));
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 var(--sp-md) var(--sp-md);
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -0.25rem;
+  top: 0.55rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-gold);
+  border: 2px solid var(--c-parch);
+}
+
+.tl-item__when {
+  font-family: var(--ff-label);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 0.25rem;
+}
+
+.tl-item__text {
+  font-family: var(--ff-body);
+  font-size: 0.97rem;
+  color: var(--c-ink-2);
+  line-height: 1.65;
+}
+
+.tl-item__text strong {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+
+/* ════════════════════════════════════════════════
+   BUDGET TABLE
+   ════════════════════════════════════════════════ */
+.budget-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-body);
+  font-size: 0.93rem;
+}
+
+.budget-table tr {
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.budget-table td {
+  padding: 0.75rem 0;
+  color: var(--c-ink-2);
+  line-height: 1.5;
+}
+
+.budget-table td:last-child {
+  text-align: right;
+  font-family: var(--ff-label);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--c-ink);
+  white-space: nowrap;
+  padding-left: 1rem;
+}
+
+.budget-table tr.total td {
+  font-weight: 500;
+  color: var(--c-ink);
+  border-top: 1px solid var(--c-ink);
+  border-bottom: none;
+}
+
+.budget-table tr.total td:last-child {
+  color: var(--c-gold);
+  font-size: 1rem;
+}
+
+/* ════════════════════════════════════════════════
+   SEUIL DE RENTABILITE
+   ════════════════════════════════════════════════ */
+.rentab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--c-rule);
+  border: 1px solid var(--c-rule);
+  margin-top: var(--sp-md);
+}
+
+.rentab-cell {
+  background: var(--c-white);
+  padding: var(--sp-md) var(--sp-sm);
+  text-align: center;
+}
+
+.rentab-cell__val {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--c-ink);
+  line-height: 1;
+  display: block;
+}
+
+.rentab-cell__val--gold { color: var(--c-gold); }
+
+.rentab-cell__lbl {
+  font-family: var(--ff-label);
+  font-size: 0.52rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-3);
+  margin-top: 0.35rem;
+  line-height: 1.4;
+}
+
+.rentab-note {
+  margin-top: var(--sp-sm);
+  font-family: var(--ff-body);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--c-ink-3);
+  text-align: center;
+  padding: var(--sp-sm);
+  border: 1px solid var(--c-rule);
+  background: var(--c-white);
+}
+
+/* ════════════════════════════════════════════════
+   KPIs
+   ════════════════════════════════════════════════ */
+.kpi-list {
+  list-style: none;
+  border-top: 1px solid var(--c-rule);
+}
+
+.kpi-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-sm);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.kpi-item__label {
+  font-family: var(--ff-body);
+  font-size: 0.97rem;
+  color: var(--c-ink-2);
+  line-height: 1.45;
+}
+
+.kpi-item__val {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--c-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════════
+   CTA SECTION
+   ════════════════════════════════════════════════ */
+#cta {
+  background: var(--c-ink);
+  padding: var(--sp-xl) 0;
+}
+
+.cta__eyebrow {
+  font-family: var(--ff-label);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-gold-lt);
+  text-align: center;
+  margin-bottom: var(--sp-sm);
+}
+
+.cta__title {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-weight: 300;
+  color: var(--c-parch);
+  text-align: center;
+  line-height: 1.1;
+  margin-bottom: var(--sp-md);
+}
+
+.cta__title em {
+  font-style: italic;
+  color: var(--c-gold-lt);
+}
+
+.cta__sub {
+  font-family: var(--ff-body);
+  font-size: 0.97rem;
+  font-style: italic;
+  color: rgba(247,243,236,0.55);
+  text-align: center;
+  margin-bottom: var(--sp-lg);
+  line-height: 1.7;
+}
+
+.cta__btn {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto var(--sp-sm);
+  padding: 1rem 0;
+  text-align: center;
+  font-family: var(--ff-label);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  background: var(--c-gold-lt);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: opacity 0.2s;
+}
+
+.cta__btn:active { opacity: 0.85; }
+
+.cta__btn--ghost {
+  background: transparent;
+  color: rgba(247,243,236,0.6);
+  border: 1px solid rgba(247,243,236,0.2);
+}
+
+/* ════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════ */
+footer {
+  background: var(--c-ink);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: var(--sp-lg) 0 calc(var(--sp-lg) + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.footer__logo {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--c-gold-lt);
+  margin-bottom: 0.3rem;
+}
+
+.footer__logo em {
+  font-style: italic;
+}
+
+.footer__sub {
+  font-family: var(--ff-label);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247,243,236,0.35);
+  margin-bottom: var(--sp-md);
+}
+
+.footer__info {
+  font-family: var(--ff-body);
+  font-size: 0.88rem;
+  color: rgba(247,243,236,0.45);
+  line-height: 1.9;
+  margin-bottom: var(--sp-md);
+}
+
+.footer__info a {
+  color: rgba(201,168,76,0.7);
+  text-decoration: none;
+}
+
+.footer__rule {
+  width: 40px;
+  height: 1px;
+  background: rgba(201,168,76,0.3);
+  margin: var(--sp-md) auto;
+}
+
+.footer__legal {
+  font-family: var(--ff-label);
+  font-size: 0.5rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(247,243,236,0.2);
+  line-height: 1.8;
+  max-width: 30ch;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════════
+   SCROLL REVEAL ANIMATION
+   ════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal--delay-1 { transition-delay: 0.08s; }
+.reveal--delay-2 { transition-delay: 0.16s; }
+.reveal--delay-3 { transition-delay: 0.24s; }
+.reveal--delay-4 { transition-delay: 0.32s; }
+
+/* ════════════════════════════════════════════════
+   SECTION DIVIDER ornament
+   ════════════════════════════════════════════════ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: 0 var(--sp-md);
+  overflow: hidden;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-rule);
+}
+
+.divider__mark {
+  font-family: var(--ff-display);
+  font-size: 0.9rem;
+  color: var(--c-gold);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE — wider screens
+   ════════════════════════════════════════════════ */
+@media (min-width: 520px) {
+  :root { --max-w: 520px; }
+}
+
+@media (min-width: 700px) {
+  :root { --max-w: 640px; }
+  .rentab-grid { grid-template-columns: repeat(4, 1fr); }
+  .sessions { flex-direction: row; }
+  .session-card { flex: 1; }
+  .inv-tier__level { min-width: 8rem; font-size: 2.4rem; }
+}
+
+@media (min-width: 900px) {
+  :root { --max-w: 780px; }
+  .offre-stack { flex-direction: row; }
+  .offre { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ════ TOP BAR ════ -->
+<header class="topbar">
+  <a href="#hero" class="topbar__logo">Le Domaine de <em>la Grappe</em></a>
+  <a href="#cta" class="topbar__anchor">Réserver</a>
+</header>
+
+<!-- ════ HERO ════ -->
+<section id="hero" class="section">
+  <div class="container">
+    <p class="hero__domaine">Domaine de la Grappe &middot; Arbois, Jura</p>
+    <p class="hero__kicker">Action commerciale exclusive</p>
+    <h1 class="hero__title">
+      La Percée<em>Privée</em>
+    </h1>
+    <p class="hero__subtitle">
+      Une dégustation intime au coeur du caveau,<br>le week-end avant la Percée officielle.
+    </p>
+
+    <div class="hero__stats reveal">
+      <div class="hstat">
+        <span class="hstat__val">2</span>
+        <span class="hstat__lbl">Sessions</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat__val">15</span>
+        <span class="hstat__lbl">Pers. max</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat__val">5</span>
+        <span class="hstat__lbl">Crus dégustés</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ CONCEPT ════ -->
+<section id="concept" class="section">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">I &mdash; Le concept</p>
+      <h2 class="sh__title">Une fête publique<br>en <em>expérience intime</em></h2>
+      <p class="sh__intro">
+        S'inspirer de la Percée du Vin Jaune (40 000 visiteurs par an) pour créer une version exclusive et privée, réservée aux clients du domaine. Positionné le week-end avant la Percée officielle, l'événement surfe sur l'effervescence médiatique sans en dépendre.
+      </p>
+    </div>
+
+    <ul class="concept__list reveal reveal--delay-1">
+      <li><strong>2 sessions</strong> : 14h (après-midi découverte) et 18h (soirée festive) &mdash; 10 à 15 personnes maximum par session</li>
+      <li><strong>Visite de la cave</strong> avec explication du processus d'affinage et dégustation de 5 crus dont le millésime &laquo; percé &raquo; de l'année</li>
+      <li><strong>Session soirée</strong> : ambiance festive, accord mets-vins (comté, escargots), musique folk en fond, Martin Lafeuille présent pour échanger</li>
+      <li><strong>Loi Évin respectée</strong> : stories Instagram en temps réel sur l'ambiance, le terroir et le savoir-faire, sans mise en avant directe du produit</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ SESSIONS ════ -->
+<section id="sessions" class="section section--alt">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">II &mdash; Les sessions</p>
+      <h2 class="sh__title">Programme<br>de <em>la journée</em></h2>
+    </div>
+
+    <div class="sessions reveal reveal--delay-1">
+
+      <div class="session-card">
+        <div class="session__time">14<sup>h00</sup></div>
+        <p class="session__tag">Session I &mdash; Après-midi</p>
+        <p class="session__name">Découverte & Terroir</p>
+        <ul class="session__list">
+          <li>Visite guidée de la cave d'affinage</li>
+          <li>Explication du processus du Vin Jaune</li>
+          <li>Dégustation de 5 crus du domaine</li>
+          <li>Ouverture du millésime de l'année</li>
+          <li>Accord comté AOP &amp; charcuterie franc-comtoise</li>
+        </ul>
+        <span class="session__cap">Ambiance découverte</span>
+      </div>
+
+      <div class="session-card">
+        <div class="session__time">18<sup>h00</sup></div>
+        <p class="session__tag">Session II &mdash; Soirée</p>
+        <p class="session__name">Festive & Conviviale</p>
+        <ul class="session__list">
+          <li>Même dégustation dans un esprit festif</li>
+          <li>Accord mets-vins : comté, escargots du Jura</li>
+          <li>Musique folk en fond de cave</li>
+          <li>Martin Lafeuille présent pour échanger</li>
+          <li>Vente exclusive de coffrets prestige</li>
+        </ul>
+        <span class="session__cap">Ambiance festive</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ OFFRES ════ -->
+<section id="offres" class="section">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">III &mdash; Les offres exclusives</p>
+      <h2 class="sh__title">Ce qui rend<br>l'événement <em>commercial</em></h2>
+      <p class="sh__intro">Trois offres disponibles uniquement lors de l'événement, conçues pour augmenter le panier moyen et fidéliser.</p>
+    </div>
+
+    <div class="offre-stack">
+
+      <div class="offre offre--featured reveal reveal--delay-1">
+        <p class="offre__badge">Coffret prestige &mdash; Offre principale</p>
+        <p class="offre__name">Coffret &laquo;&nbsp;Percée Privée&nbsp;&raquo;</p>
+        <div class="offre__price-row">
+          <span class="offre__price">69&thinsp;&euro;</span>
+          <span class="offre__price-old">80&nbsp;&euro;</span>
+        </div>
+        <p class="offre__desc">
+          <strong>1 Vin Jaune</strong> + <strong>1 Vin de Paille</strong> + <strong>1 Crémant du Jura</strong> &mdash; emballage prestige. Disponible uniquement le jour de l'événement. Quantité limitée à 50 unités.
+        </p>
+      </div>
+
+      <div class="offre reveal reveal--delay-2">
+        <p class="offre__badge">Abonnement fondateur</p>
+        <p class="offre__name">Pré-abonnement Box Jurassienne</p>
+        <div class="offre__price-row">
+          <span class="offre__price">24,90&thinsp;&euro;</span>
+          <span class="offre__price-unit">/mois</span>
+          <span class="offre__price-old">29,90&nbsp;&euro;</span>
+        </div>
+        <p class="offre__desc">
+          Tarif <strong>fondateur</strong> exclusivement réservé aux souscriptions effectuées pendant l'événement.
+        </p>
+      </div>
+
+      <div class="offre reveal reveal--delay-3">
+        <p class="offre__badge">Achat en volume</p>
+        <p class="offre__name">Offre 11 + 1 offert</p>
+        <div class="offre__price-row">
+          <span class="offre__price" style="font-size:1.4rem">12<sup>e</sup> bouteille offerte</span>
+        </div>
+        <p class="offre__desc">
+          Valable sur toute la <strong>gamme courante</strong> blancs et rouges du domaine. Incitation à l'achat en volume, augmentation directe du panier moyen.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ INVITATIONS ════ -->
+<section id="invitations" class="section section--alt">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">IV &mdash; Les invitations</p>
+      <h2 class="sh__title">Segmentation<br>en <em>trois niveaux</em></h2>
+    </div>
+
+    <div class="inv-stack reveal reveal--delay-1">
+
+      <div class="inv-tier inv-tier--vip">
+        <div class="inv-tier__level">VIP</div>
+        <div class="inv-tier__body">
+          <p class="inv-tier__count">100 personnes</p>
+          <p class="inv-tier__desc">Meilleurs clients, gros paniers, fidèles depuis plus de 3 ans. Invitation personnalisée avec <strong>enveloppe cachetée à la cire</strong> et lettre manuscrite de Martin Lafeuille.</p>
+        </div>
+      </div>
+
+      <div class="inv-tier inv-tier--priv">
+        <div class="inv-tier__level">Privilégiés</div>
+        <div class="inv-tier__body">
+          <p class="inv-tier__count">200 personnes</p>
+          <p class="inv-tier__desc">Clients réguliers. Email soigné avec <strong>visuel premium</strong>. Invitation digitale travaillée sur Brevo (gratuit jusqu'à 300 envois par jour).</p>
+        </div>
+      </div>
+
+      <div class="inv-tier inv-tier--dec">
+        <div class="inv-tier__level">Découverte</div>
+        <div class="inv-tier__body">
+          <p class="inv-tier__count">50 places partenaires</p>
+          <p class="inv-tier__desc">Via les <strong>offices de tourisme et hôtels d'Arbois</strong>. Cinquante places disponibles pour attirer de nouveaux profils.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ PLAN DE COMMUNICATION ════ -->
+<section id="communication" class="section">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">V &mdash; Plan de communication</p>
+      <h2 class="sh__title">Calendrier<br>sur <em>4 semaines</em></h2>
+    </div>
+
+    <div class="timeline reveal reveal--delay-1">
+      <div class="tl-item">
+        <p class="tl-item__when">J &minus; 4 semaines</p>
+        <p class="tl-item__text"><strong>Email mystérieux</strong> &laquo;&nbsp;Vous êtes invité&hellip;&nbsp;&raquo; sans tout dévoiler. Crée la curiosité et l'anticipation.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-item__when">J &minus; 3 semaines</p>
+        <p class="tl-item__text"><strong>Invitations physiques VIP</strong> : enveloppes avec cachet de cire dorée au logo du domaine. 100 clients prioritaires.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-item__when">J &minus; 2 semaines</p>
+        <p class="tl-item__text"><strong>Relance email Privilégiés</strong> et posts Instagram teaser (cave, bouteille, ambiance tamisée).</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-item__when">J &minus; 1 semaine</p>
+        <p class="tl-item__text"><strong>Confirmation des participants</strong>, briefing de l'équipe, préparation des 50 coffrets prestige.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-item__when">Jour J</p>
+        <p class="tl-item__text"><strong>Stories Instagram en temps réel</strong> sur l'ambiance, le terroir et le savoir-faire. Loi Évin respectée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ BUDGET ════ -->
+<section id="budget" class="section section--alt">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">VI &mdash; Budget</p>
+      <h2 class="sh__title">Détail<br>des <em>dépenses</em></h2>
+    </div>
+
+    <table class="budget-table reveal reveal--delay-1">
+      <tbody>
+        <tr>
+          <td>Invitations physiques (100 enveloppes + cire)</td>
+          <td>150&thinsp;&euro;</td>
+        </tr>
+        <tr>
+          <td>Emailing Brevo (gratuit jusqu'à 300 envois/j)</td>
+          <td>0&thinsp;&euro;</td>
+        </tr>
+        <tr>
+          <td>Produits dégustés (15 pers. &times; 2 sessions &times; 5 vins)</td>
+          <td>&sim;200&thinsp;&euro;</td>
+        </tr>
+        <tr>
+          <td>Accord mets-vins (comté, charcuterie)</td>
+          <td>120&thinsp;&euro;</td>
+        </tr>
+        <tr>
+          <td>Coffrets emballage prestige (50 unités)</td>
+          <td>180&thinsp;&euro;</td>
+        </tr>
+        <tr>
+          <td>Décoration cave (bougies, mise en scène)</td>
+          <td>80&thinsp;&euro;</td>
+        </tr>
+        <tr class="total">
+          <td>Total</td>
+          <td>&sim;730&thinsp;&euro;</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ SEUIL DE RENTABILITE ════ -->
+<section id="rentabilite" class="section">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">VII &mdash; Seuil de rentabilité</p>
+      <h2 class="sh__title">Un modèle<br><em>réaliste</em></h2>
+      <p class="sh__intro">
+        Avec un coffret à 69&thinsp;&euro; et une marge de 45&thinsp;% sur les vins, la marge par coffret s'établit à environ 31&thinsp;&euro;. 24 coffrets suffisent à couvrir l'intégralité des frais.
+      </p>
+    </div>
+
+    <div class="rentab-grid reveal reveal--delay-1">
+      <div class="rentab-cell">
+        <span class="rentab-cell__val">69&thinsp;&euro;</span>
+        <span class="rentab-cell__lbl">Prix coffret</span>
+      </div>
+      <div class="rentab-cell">
+        <span class="rentab-cell__val">45&thinsp;%</span>
+        <span class="rentab-cell__lbl">Marge sur les vins</span>
+      </div>
+      <div class="rentab-cell">
+        <span class="rentab-cell__val">24</span>
+        <span class="rentab-cell__lbl">Coffrets pour l'équilibre</span>
+      </div>
+      <div class="rentab-cell">
+        <span class="rentab-cell__val rentab-cell__val--gold">3&thinsp;000&thinsp;&euro;</span>
+        <span class="rentab-cell__lbl">Objectif CA jour J</span>
+      </div>
+    </div>
+
+    <p class="rentab-note reveal reveal--delay-2">
+      60 personnes présentes sur 2 sessions &rarr; taux de conversion requis de 40&thinsp;% &mdash; très réaliste dans un contexte d'achat &laquo;&nbsp;expérience&nbsp;&raquo;.
+    </p>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ KPIs ════ -->
+<section id="kpis" class="section section--alt">
+  <div class="container">
+    <div class="sh reveal">
+      <p class="sh__num">VIII &mdash; Indicateurs de performance</p>
+      <h2 class="sh__title">Les KPIs<br><em>spécifiques</em></h2>
+      <p class="sh__intro">Objectifs mesurables pour évaluer la réussite de l'action commerciale.</p>
+    </div>
+
+    <ul class="kpi-list reveal reveal--delay-1">
+      <li class="kpi-item">
+        <span class="kpi-item__label">Participants sur les 2 sessions</span>
+        <span class="kpi-item__val">60</span>
+      </li>
+      <li class="kpi-item">
+        <span class="kpi-item__label">Taux de conversion visiteur &rarr; coffret</span>
+        <span class="kpi-item__val">40&thinsp;%</span>
+      </li>
+      <li class="kpi-item">
+        <span class="kpi-item__label">Chiffre d'affaires généré le jour J</span>
+        <span class="kpi-item__val">3&thinsp;000&thinsp;&euro;</span>
+      </li>
+      <li class="kpi-item">
+        <span class="kpi-item__label">Pré-abonnements box souscrits</span>
+        <span class="kpi-item__val">20</span>
+      </li>
+      <li class="kpi-item">
+        <span class="kpi-item__label">Avis Google dans les 7 jours</span>
+        <span class="kpi-item__val">+15</span>
+      </li>
+      <li class="kpi-item">
+        <span class="kpi-item__label">Taux d'ouverture email (benchmark luxe/vin)</span>
+        <span class="kpi-item__val">35&thinsp;%</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"><span class="divider__mark">&lowast;</span></div>
+
+<!-- ════ CTA ════ -->
+<section id="cta" class="section section--dark">
+  <div class="container">
+    <p class="cta__eyebrow">Places limitées</p>
+    <h2 class="cta__title">Réservez<br>votre <em>place</em></h2>
+    <p class="cta__sub">15 personnes par session &mdash; le 1<sup>er</sup> week-end de février, Arbois, Jura.</p>
+
+    <a href="mailto:contact@domainedelagrappe.fr" class="cta__btn">Réserver par email</a>
+    <a href="tel:+33XXXXXXXXX" class="cta__btn cta__btn--ghost">Nous appeler</a>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="container">
+    <p class="footer__logo">Le Domaine de <em>la Grappe</em></p>
+    <p class="footer__sub">Arbois &middot; Jura &middot; France</p>
+    <p class="footer__info">
+      Caveau du domaine, Arbois 39600<br>
+      <a href="mailto:contact@domainedelagrappe.fr">contact@domainedelagrappe.fr</a><br>
+      <a href="http://www.domainedelagrappe.fr">www.domainedelagrappe.fr</a>
+    </p>
+    <div class="footer__rule"></div>
+    <p class="footer__legal">
+      L'abus d'alcool est dangereux pour la santé.<br>
+      À consommer avec modération.<br>
+      Vente d'alcool interdite aux mineurs de moins de 18 ans.<br>
+      &mdash; Dossier GUC Bloc 1 &mdash; Étienne Deschamps &mdash; Les informations sont fictives.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Progress bar ── */
+  var bar = document.getElementById('progressBar');
+  function updateProgress() {
+    var h = document.documentElement;
+    var pct = (h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    bar.style.width = Math.min(100, pct) + '%';
+  }
+
+  /* ── Scroll reveal ── */
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(function (el) { observer.observe(el); });
+
+  /* ── Session active accent on tap ── */
+  var sessionCards = document.querySelectorAll('.session-card');
+  sessionCards.forEach(function (card) {
+    card.addEventListener('touchstart', function () {
+      sessionCards.forEach(function (c) { c.classList.remove('is-active'); });
+      card.classList.add('is-active');
+    }, { passive: true });
+  });
+
+  /* ── Events ── */
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
